@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f5efe6;
+    --foreground: #1a1a1a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* أرقام لاتينية أوضح في الأسعار */
+  .price-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Focus ring موحد */
+  *:focus-visible {
+    outline: 2px solid #c9a227;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* منع تحديد النص في الأزرار */
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-bold text-charcoal transition hover:bg-yellow-600 active:scale-95 sm:text-base;
+  }
+
+  .btn-wa {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-wa px-6 py-3 text-sm font-bold text-white transition hover:brightness-110 active:scale-95 sm:text-base;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold px-6 py-3 text-sm font-bold text-charcoal transition hover:bg-gold active:scale-95 sm:text-base;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-charcoal transition hover:bg-charcoal/5;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply mb-2 text-center text-3xl font-extrabold text-charcoal sm:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply mb-8 text-center text-base text-muted;
+  }
+
+  .card {
+    @apply rounded-2xl border border-charcoal/10 bg-white shadow-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold/15 text-charcoal;
+  }
+
+  .badge-red {
+    @apply badge bg-brandred/10 text-brandred;
+  }
+
+  .badge-green {
+    @apply badge bg-wa/15 text-green-800;
+  }
+}
+
+@layer utilities {
+  /* إخفاء scrollbar في الأشرطة الأفقية */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Text balance للعناوين */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+    }
